@@ -136,13 +136,17 @@
     font-size: 0.95rem; font-weight: 600;
     border: 1px solid var(--border);
     color: var(--text); background: var(--bg);
-    transition: border-color .15s, background .15s;
+    transition: border-color .15s, background .15s, opacity .15s;
   }
   .btn:hover { text-decoration: none; border-color: var(--text-muted); }
   .btn.primary {
     background: var(--text); color: var(--bg); border-color: var(--text);
   }
   .btn.primary:hover { opacity: .88; }
+  /* Necesario para que el atributo [hidden] funcione sobre .btn */
+  .btn[hidden] { display: none; }
+  .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .btn[disabled]:hover { border-color: var(--border); }
 
   /* ---------- About ---------- */
   .about-grid {
@@ -198,6 +202,7 @@
   @media (max-width: 600px) { .demo { padding: 20px; } }
   .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .demo-head p { margin: 0; font-size: 0.93rem; color: var(--text-muted); max-width: 62ch; }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .demo-frame { margin-top: 18px; }
   .demo-frame[hidden] { display: none; }
   .demo-frame iframe {
@@ -206,32 +211,6 @@
     background: var(--bg); display: block;
   }
   .demo-note { font-size: 0.84rem; color: var(--text-muted); margin: 10px 0 0; }
-
-  /* Loader (spinner) mientras el iframe carga */
-  .demo-loader {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 280px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg);
-    padding: 24px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.93rem;
-  }
-  .spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ---------- Skills ---------- */
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
@@ -374,21 +353,23 @@
             </div>
           </div>
 
-          <!-- DEMO ACTIVA: ya desplegada en Streamlit Cloud -->
-          <div class="demo">
+          <div class="demo"
+               data-demo-src="https://cpu-rag-system.streamlit.app/?embed=true"
+               data-demo-target="demo-rag">
             <div class="demo-head">
               <p>
                 Ask a question against a small document set. Everything runs locally on
                 CPU — no external API calls.
               </p>
-              <button class="btn" type="button"
-                      data-demo="https://cpu-rag-system.streamlit.app/?embed=true"
-                      data-target="demo-rag"
-                      data-title="Privacy-first RAG live demo">Launch live demo</button>
+              <div class="demo-actions">
+                <button class="btn" type="button" data-action="open">Open demo</button>
+                <button class="btn" type="button" data-action="close" hidden>Close demo</button>
+              </div>
             </div>
             <div class="demo-frame" id="demo-rag" hidden></div>
             <p class="demo-note">
-              First load can take up to 40 seconds while the app wakes up from sleep.
+              The demo loads in the background. If the app has been idle, the first open
+              can take up to 40 seconds while it wakes up.
             </p>
           </div>
         </article>
@@ -417,32 +398,32 @@
               <li>Information Retrieval</li><li>Cross-Encoder</li>
             </ul>
             <div class="card-links">
-              <!-- Sustituye por la URL real del repositorio -->
               <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
 
           <!--
-            DEMO PENDIENTE: cuando despliegues la app en Streamlit,
-            sustituye TU-APP por el subdominio real.
-            Ejemplo: https://jobtitle-match.streamlit.app/?embed=true
-            El mecanismo de carga automática ya está preparado:
-            en cuanto cambies la URL, la demo se incrustará sola.
+            DEMO PENDIENTE: sustituye TU-APP por el subdominio real.
+            En cuanto cambies la URL, el botón "Open demo" se activará
+            automáticamente y la demo cargará en segundo plano.
           -->
-          <div class="demo">
+          <div class="demo"
+               data-demo-src="https://TU-APP.streamlit.app/?embed=true"
+               data-demo-target="demo-thesis">
             <div class="demo-head">
               <p>
                 Type a job title, pick a target language, and get the five most
                 relevant matches back.
               </p>
-              <button class="btn" type="button"
-                      data-demo="https://TU-APP.streamlit.app/?embed=true"
-                      data-target="demo-thesis"
-                      data-title="Job title matching live demo">Launch live demo</button>
+              <div class="demo-actions">
+                <button class="btn" type="button" data-action="open">Open demo</button>
+                <button class="btn" type="button" data-action="close" hidden>Close demo</button>
+              </div>
             </div>
             <div class="demo-frame" id="demo-thesis" hidden></div>
             <p class="demo-note">
-              First load can take up to 40 seconds while the app wakes up from sleep.
+              The demo loads in the background. If the app has been idle, the first open
+              can take up to 40 seconds while it wakes up.
             </p>
           </div>
         </article>
@@ -471,53 +452,34 @@
               <li>FastAPI</li><li>RabbitMQ</li><li>Docker</li>
             </ul>
             <div class="card-links">
-              <!-- Sustituye por la URL real del repositorio -->
               <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
 
           <!--
-            DEMO PENDIENTE: mismo patrón. Cuando tengas la app desplegada,
-            sustituye TU-APP por el subdominio real.
-            Si este proyecto no se puede demuestrar interactivamente
-            (porque requiere OCR + cola), puedes dejar solo el enlace a Code
-            y eliminar el bloque <div class="demo">.
+            DEMO PENDIENTE: si este proyecto no se puede demostrar
+            interactivamente (porque requiere OCR + cola), puedes
+            eliminar este bloque completo. La tarjeta sigue viéndose bien.
           -->
-          <div class="demo">
+          <div class="demo"
+               data-demo-src="https://TU-APP.streamlit.app/?embed=true"
+               data-demo-target="demo-classification">
             <div class="demo-head">
               <p>
                 Upload a sample PDF and see the predicted category and confidence.
               </p>
-              <button class="btn" type="button"
-                      data-demo="https://TU-APP.streamlit.app/?embed=true"
-                      data-target="demo-classification"
-                      data-title="Document classification live demo">Launch live demo</button>
+              <div class="demo-actions">
+                <button class="btn" type="button" data-action="open">Open demo</button>
+                <button class="btn" type="button" data-action="close" hidden>Close demo</button>
+              </div>
             </div>
             <div class="demo-frame" id="demo-classification" hidden></div>
             <p class="demo-note">
-              First load can take up to 40 seconds while the app wakes up from sleep.
+              The demo loads in the background. If the app has been idle, the first open
+              can take up to 40 seconds while it wakes up.
             </p>
           </div>
         </article>
-
-        <!--
-          PLANTILLA PARA EL CUARTO PROYECTO (Carepatron migration tool)
-          Cuando esté anonimizada con datos sintéticos, copia este bloque:
-
-          <article class="card">
-            <div class="card-body">
-              <h3>AI-Assisted Data Migration Tool</h3>
-              <p class="tagline">Moving clinic data between platforms without a manual mapping table.</p>
-              <div class="blocks">
-                <div class="block"><h4>Problem</h4><p>...</p></div>
-                <div class="block"><h4>What I did</h4><p>...</p></div>
-                <div class="block"><h4>Result</h4><p>...</p></div>
-              </div>
-              <ul class="stack"><li>Python</li><li>LLMs</li></ul>
-              <div class="card-links"><a href="#">Case study</a></div>
-            </div>
-          </article>
-        -->
 
       </div>
     </div>
@@ -580,53 +542,53 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('[data-demo]').forEach(function (btn) {
-    var url = btn.getAttribute('data-demo');
-    var targetId = btn.getAttribute('data-target');
-    var title = btn.getAttribute('data-title') || 'Live demo';
+
+  document.querySelectorAll('[data-demo-src]').forEach(function (demo) {
+    var url = demo.getAttribute('data-demo-src');
+    var targetId = demo.getAttribute('data-demo-target');
     var wrap = document.getElementById(targetId);
+    var openBtn = demo.querySelector('[data-action="open"]');
+    var closeBtn = demo.querySelector('[data-action="close"]');
 
-    if (!url || !wrap) return;
+    if (!url || !wrap || !openBtn || !closeBtn) return;
 
-    // Si la URL sigue siendo el placeholder, dejamos el botón visible
-    // como fallback. Cuando sustituyas TU-APP por la URL real, este
-    // bloque pasará a cargar la demo automáticamente.
-    if (url.indexOf('TU-APP') !== -1) return;
+    // Si la URL sigue siendo el placeholder, dejamos el botón desactivado
+    // con un mensaje claro. Cuando pongas la URL real, se activará solo.
+    if (url.indexOf('TU-APP') !== -1) {
+      openBtn.textContent = 'Demo coming soon';
+      openBtn.disabled = true;
+      return;
+    }
 
-    // Ocultamos el botón manual: la demo se carga sola
-    btn.style.display = 'none';
-
-    // 1. Spinner de carga
-    var loader = document.createElement('div');
-    loader.className = 'demo-loader';
-    loader.innerHTML = '<div class="spinner"></div><p>Waking up the demo… this can take up to 40 seconds on first load.</p>';
-    wrap.appendChild(loader);
-    wrap.hidden = false;
-
-    // 2. Iframe oculto hasta que cargue
+    // 1. Creamos el iframe y lo insertamos OCULTO en el DOM.
+    //    Al estar en el DOM, el navegador empieza a cargarlo en segundo plano.
+    //    No usamos loading="lazy" porque el iframe está oculto y algunos
+    //    navegadores podrían no cargarlo hasta que sea visible.
     var iframe = document.createElement('iframe');
     iframe.src = url;
-    iframe.title = title;
-    iframe.loading = 'lazy';
-    iframe.style.display = 'none';
+    iframe.title = openBtn.closest('.demo').querySelector('h3')
+      ? 'Live demo'
+      : 'Live demo';
     iframe.setAttribute('allow', 'clipboard-write');
+    wrap.appendChild(iframe);
+    // wrap sigue hidden
 
-    // 3. Al cargar, sustituimos spinner por iframe
-    iframe.addEventListener('load', function () {
-      loader.remove();
-      iframe.style.display = 'block';
+    // 2. Abrir: mostrar iframe + cambiar botones
+    openBtn.addEventListener('click', function () {
+      wrap.hidden = false;
+      openBtn.hidden = true;
+      closeBtn.hidden = false;
     });
 
-    // 4. Fallback: si load no dispara en 60 s, mostramos igualmente
-    setTimeout(function () {
-      if (loader.isConnected) {
-        loader.remove();
-        iframe.style.display = 'block';
-      }
-    }, 60000);
-
-    wrap.appendChild(iframe);
+    // 3. Cerrar: ocultar iframe + volver al estado inicial
+    //    El iframe NO se destruye, así que al reabrir es instantáneo.
+    closeBtn.addEventListener('click', function () {
+      wrap.hidden = true;
+      openBtn.hidden = false;
+      closeBtn.hidden = true;
+    });
   });
+
 });
 </script>
 
