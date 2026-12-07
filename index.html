@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David García Curbelo — AI Engineer & Data Scientist</title>
+<meta name="description" content="Mathematician and AI engineer. NLP, information retrieval, RAG and production machine learning systems.">
+<meta name="author" content="David García Curbelo">
+
+<!-- Open Graph: cambia la URL cuando tengas dominio propio -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="David García Curbelo — AI Engineer & Data Scientist">
+<meta property="og:description" content="I build NLP and retrieval systems that make it from notebook to production.">
+<meta property="og:url" content="https://davidgc14.github.io/">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='68' font-size='48' font-family='system-ui' font-weight='700' fill='%23ffffff' text-anchor='middle'>D</text></svg>">
+
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --text: #14181f;
+    --text-muted: #5a6472;
+    --border: #e3e6ea;
+    --accent: #1f5eff;
+    --accent-soft: #eaf0ff;
+    --radius: 14px;
+    --max: 1080px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0f14;
+      --bg-soft: #141922;
+      --text: #e8ecf1;
+      --text-muted: #97a1b0;
+      --border: #232a35;
+      --accent: #6f9bff;
+      --accent-soft: #16213a;
+    }
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 700; }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 650; }
+  h3 { font-size: 1.18rem; font-weight: 650; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--text-muted); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* ---------- Skip link ---------- */
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: #fff;
+    padding: 10px 16px; border-radius: 0 0 8px 0; z-index: 100;
+  }
+  .skip:focus { left: 0; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 62px; gap: 16px;
+  }
+  .brand { font-weight: 650; color: var(--text); letter-spacing: -0.01em; }
+  .brand:hover { text-decoration: none; color: var(--accent); }
+  nav.links { display: flex; gap: 22px; font-size: 0.94rem; }
+  nav.links a { color: var(--text-muted); }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) {
+    nav.links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 80px 0 64px; border-top: 0; }
+  .hero .lede {
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin-top: 18px;
+  }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.86rem; font-weight: 550;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 6px 14px; margin-bottom: 22px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; flex: 0 0 auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 600;
+    border: 1px solid var(--border);
+    color: var(--text); background: var(--bg);
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--text-muted); }
+  .btn.primary {
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+  .btn.primary:hover { opacity: .88; }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start;
+  }
+  @media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .about-grid p:last-child { margin-bottom: 0; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li {
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; gap: 16px; font-size: 0.94rem;
+  }
+  .facts li:first-child { padding-top: 0; }
+  .facts li span:first-child { color: var(--text-muted); }
+  .facts li span:last-child { text-align: right; font-weight: 550; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; gap: 28px; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .card-body { padding: 30px 30px 26px; }
+  @media (max-width: 600px) { .card-body { padding: 22px 20px; } }
+  .card h3 { margin-bottom: 6px; }
+  .tagline { color: var(--text-muted); margin: 0 0 22px; font-size: 0.98rem; }
+  .blocks {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 760px) { .blocks { grid-template-columns: 1fr; gap: 16px; } }
+  .block h4 {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin: 0 0 6px; font-weight: 600;
+  }
+  .block p { margin: 0; font-size: 0.95rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .stack li {
+    font-family: var(--mono); font-size: 0.76rem;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 6px; color: var(--text-muted);
+  }
+  .card-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; font-weight: 550; }
+  .card-links a::after { content: " \2197"; font-size: 0.85em; }
+
+  /* ---------- Demo embed ---------- */
+  .demo { border-top: 1px solid var(--border); background: var(--bg-soft); padding: 24px 30px 30px; }
+  @media (max-width: 600px) { .demo { padding: 20px; } }
+  .demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .demo-head p { margin: 0; font-size: 0.93rem; color: var(--text-muted); max-width: 62ch; }
+  .demo-frame { margin-top: 18px; }
+  .demo-frame[hidden] { display: none; }
+  .demo-frame iframe {
+    width: 100%; height: min(78vh, 740px);
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg); display: block;
+  }
+  .demo-note { font-size: 0.84rem; color: var(--text-muted); margin: 10px 0 0; }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
+  @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
+  .skills h4 {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin: 0 0 6px; font-weight: 600;
+  }
+  .skills p { margin: 0; font-size: 0.95rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-box {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 40px; background: var(--bg-soft);
+  }
+  @media (max-width: 600px) { .contact-box { padding: 26px 22px; } }
+  .contact-box h2 { margin-bottom: 12px; }
+  .contact-box p { color: var(--text-muted); max-width: 58ch; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+    font-size: 0.88rem; color: var(--text-muted);
+  }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">David García Curbelo</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="status"><span class="dot" aria-hidden="true"></span> Available immediately · Open to relocation</p>
+      <h1>David García Curbelo</h1>
+      <p class="lede">
+        Mathematician and AI engineer. I build NLP and retrieval systems that make it
+        from notebook to production — and I care whether they solve a real problem.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:curbelo.gc@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/davidgc14" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/curbelo" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Coloca tu CV como cv.pdf en la misma carpeta para que este enlace funcione -->
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a mathematician who ended up building AI systems. My work sits between
+            research and engineering: I read the paper, implement the idea, measure whether
+            it actually works, and ship it behind an API that someone can use.
+          </p>
+          <p>
+            I've been the sole technical person on a project serving hundreds of hospital
+            users, researched deepfake detection inside an R&amp;D team at Telefónica, and
+            built RAG pipelines that run entirely offline. My MSc thesis on cross-lingual
+            ranking placed 3rd globally in TalentCLEF 2025.
+          </p>
+          <p>
+            What I'm looking for is a team where I can put that training under pressure,
+            take ownership of real systems, and grow into leading a development team.
+            I'm more interested in AI that holds up in production than AI that demos well.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><span>Based in</span><span>New Zealand</span></li>
+          <li><span>Relocation</span><span>Open</span></li>
+          <li><span>Focus</span><span>NLP · IR · RAG</span></li>
+          <li><span>MSc NLP</span><span>Thesis 9.5/10</span></li>
+          <li><span>TalentCLEF 2025</span><span>3rd globally</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2 style="margin-bottom: 8px;">Three projects, three different problems.</h2>
+      <p class="muted" style="max-width: 62ch; margin-bottom: 40px;">
+        Each one below follows the same shape: the problem, what I built, and what came out
+        of it. Where there's a live demo, you can try it without leaving this page.
+      </p>
+
+      <div class="projects">
+
+        <!-- ===== PROJECT 1: RAG ===== -->
+        <article class="card">
+          <div class="card-body">
+            <h3>Privacy-First Retrieval-Augmented Generation</h3>
+            <p class="tagline">Document Q&amp;A that never leaves your machine.</p>
+            <div class="blocks">
+              <div class="block">
+                <h4>Problem</h4>
+                <p>Internal documents are sensitive, and sending them to an external LLM API is often not an option.</p>
+              </div>
+              <div class="block">
+                <h4>What I did</h4>
+                <p>Containerised RAG pipeline with multilingual embeddings, FAISS dense search, a locally hosted LLM and guardrails that constrain answers to retrieved context.</p>
+              </div>
+              <div class="block">
+                <h4>Result</h4>
+                <p>A fully offline, reproducible stack with no external API dependency, persistent caching and environment-driven configuration.</p>
+              </div>
+            </div>
+            <ul class="stack">
+              <li>Python</li><li>Docker Compose</li><li>Sentence Transformers</li>
+              <li>FAISS</li><li>LangChain</li><li>Local LLM</li>
+            </ul>
+            <div class="card-links">
+              <!-- Sustituye por la URL real del repositorio -->
+              <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+          <!--
+            DEMO OPCIONAL: si publicas este proyecto en Streamlit/SnapDeploy,
+            descomenta el bloque siguiente y pon la URL con ?embed=true
+          <div class="demo">
+            <div class="demo-head">
+              <p>Try it: ask a question against a sample document set.</p>
+              <button class="btn" type="button"
+                      data-demo="https://TU-APP.streamlit.app/?embed=true"
+                      data-target="demo-rag"
+                      data-title="RAG system live demo">Launch live demo</button>
+            </div>
+            <div class="demo-frame" id="demo-rag" hidden></div>
+            <p class="demo-note">First load can take up to 30 seconds while the app wakes up.</p>
+          </div>
+          -->
+        </article>
+
+        <!-- ===== PROJECT 2: THESIS (con demo incrustada) ===== -->
+        <article class="card">
+          <div class="card-body">
+            <h3>Intelligent Job Title Matching — MSc Thesis</h3>
+            <p class="tagline">Semantic matching across languages, ranked the way a human would.</p>
+            <div class="blocks">
+              <div class="block">
+                <h4>Problem</h4>
+                <p>Job titles are messy, inconsistent and multilingual. Keyword matching breaks the moment the wording changes.</p>
+              </div>
+              <div class="block">
+                <h4>What I did</h4>
+                <p>A three-stage architecture — dense retrieval, ranking fusion and cross-encoder re-ranking — built on a fine-tuned ensemble of Spanish-optimised bi-encoders.</p>
+              </div>
+              <div class="block">
+                <h4>Result</h4>
+                <p>3rd place globally in TalentCLEF 2025. Thesis graded 9.5/10.</p>
+              </div>
+            </div>
+            <ul class="stack">
+              <li>Python</li><li>PyTorch</li><li>Sentence Transformers</li>
+              <li>Information Retrieval</li><li>Cross-Encoder</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+
+          <div class="demo">
+            <div class="demo-head">
+              <p>
+                Try it: type a job title, pick a target language, and get the five most
+                relevant matches back.
+              </p>
+              <!--
+                PON AQUÍ LA URL DE TU APP DE STREAMLIT.
+                Debe terminar en ?embed=true para que se incruste sin menús.
+                Ejemplo: https://jobtitle-match.streamlit.app/?embed=true
+              -->
+              <button class="btn" type="button"
+                      data-demo="https://TU-APP.streamlit.app/?embed=true"
+                      data-target="demo-thesis"
+                      data-title="Job title matching live demo">Launch live demo</button>
+            </div>
+            <div class="demo-frame" id="demo-thesis" hidden></div>
+            <p class="demo-note">First load can take up to 30 seconds while the app wakes up.</p>
+          </div>
+        </article>
+
+        <!-- ===== PROJECT 3: CLASSIFICATION API ===== -->
+        <article class="card">
+          <div class="card-body">
+            <h3>Dockerised Document Classification API</h3>
+            <p class="tagline">From scanned PDF to structured category in about five seconds.</p>
+            <div class="blocks">
+              <div class="block">
+                <h4>Problem</h4>
+                <p>A hospital needed to route hundreds of document types automatically, including scanned paper.</p>
+              </div>
+              <div class="block">
+                <h4>What I did</h4>
+                <p>Hierarchical classification with optimised Random Forest models, an OCR and image-cleaning pipeline, a REST API with RabbitMQ queueing, and confidence-based routing suggestions.</p>
+              </div>
+              <div class="block">
+                <h4>Result</h4>
+                <p>87% overall accuracy and 98% at root level across 240 categories and 7 levels — 10% above baseline — at roughly 5 seconds per document, serving hundreds of users.</p>
+              </div>
+            </div>
+            <ul class="stack">
+              <li>Python</li><li>Scikit-learn</li><li>OCR</li>
+              <li>FastAPI</li><li>RabbitMQ</li><li>Docker</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!--
+          PLANTILLA PARA EL CUARTO PROYECTO (Carepatron migration tool)
+          Cuando esté anonimizada con datos sintéticos, copia este bloque:
+
+          <article class="card">
+            <div class="card-body">
+              <h3>AI-Assisted Data Migration Tool</h3>
+              <p class="tagline">Moving clinic data between platforms without a manual mapping table.</p>
+              <div class="blocks">
+                <div class="block"><h4>Problem</h4><p>...</p></div>
+                <div class="block"><h4>What I did</h4><p>...</p></div>
+                <div class="block"><h4>Result</h4><p>...</p></div>
+              </div>
+              <ul class="stack"><li>Python</li><li>LLMs</li></ul>
+              <div class="card-links"><a href="#">Case study</a></div>
+            </div>
+          </article>
+        -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow">Toolkit</p>
+      <div class="skills">
+        <div>
+          <h4>Languages</h4>
+          <p>Python, R, SQL, Bash, Git</p>
+        </div>
+        <div>
+          <h4>Machine learning</h4>
+          <p>Scikit-learn, PyTorch, TensorFlow, Hugging Face, MLflow, genetic algorithms</p>
+        </div>
+        <div>
+          <h4>NLP &amp; retrieval</h4>
+          <p>Sentence Transformers, FAISS, information retrieval, semantic search, RAG, LangChain, LLM fine-tuning</p>
+        </div>
+        <div>
+          <h4>Deployment</h4>
+          <p>Docker, Docker Compose, FastAPI, REST APIs, RabbitMQ, offline inference</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>If you're hiring, I'd like to hear about it.</h2>
+        <p>
+          I'm available to start immediately, open to relocation, and happy to talk about
+          AI engineering, data science or anything adjacent. Email is the fastest way to
+          reach me.
+        </p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:curbelo.gc@gmail.com">curbelo.gc@gmail.com</a>
+          <a class="btn" href="https://github.com/davidgc14" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/curbelo" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> David García Curbelo</span>
+    <span>Built by hand. No templates.</span>
+  </div>
+</footer>
+
+<script>
+  // Año dinámico en el footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Carga perezosa de demos: el iframe solo se crea al pulsar el botón.
+  // Evita que Streamlit/SnapDeploy se despierte en cada visita a la página.
+  document.querySelectorAll('[data-demo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-demo');
+      var targetId = btn.getAttribute('data-target');
+      var title = btn.getAttribute('data-title') || 'Live demo';
+      var wrap = document.getElementById(targetId);
+
+      if (!url || url.indexOf('TU-APP') !== -1) {
+        alert('Demo not published yet — check back soon.');
+        return;
+      }
+      if (!wrap) return;
+
+      var iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.title = title;
+      iframe.loading = 'lazy';
+      iframe.setAttribute('allow', 'clipboard-write');
+
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+      wrap.hidden = false;
+      btn.remove();
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>
+
+</body>
+</html>
