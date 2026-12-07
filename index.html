@@ -207,6 +207,32 @@
   }
   .demo-note { font-size: 0.84rem; color: var(--text-muted); margin: 10px 0 0; }
 
+  /* Loader (spinner) mientras el iframe carga */
+  .demo-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 280px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   /* ---------- Skills ---------- */
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
   @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
@@ -319,7 +345,7 @@
 
       <div class="projects">
 
-        <!-- ===== PROJECT 1: RAG ===== -->
+        <!-- ===== PROJECT 1: RAG (DEMO ACTIVA) ===== -->
         <article class="card">
           <div class="card-body">
             <h3>Privacy-First Retrieval-Augmented Generation</h3>
@@ -347,24 +373,27 @@
               <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
-          <!--
-            DEMO OPCIONAL: si publicas este proyecto en Streamlit/SnapDeploy,
-            descomenta el bloque siguiente y pon la URL con ?embed=true
+
+          <!-- DEMO ACTIVA: ya desplegada en Streamlit Cloud -->
           <div class="demo">
             <div class="demo-head">
-              <p>Try it: ask a question against a sample document set.</p>
+              <p>
+                Ask a question against a small document set. Everything runs locally on
+                CPU — no external API calls.
+              </p>
               <button class="btn" type="button"
-                      data-demo="https://TU-APP.streamlit.app/?embed=true"
+                      data-demo="https://cpu-rag-system.streamlit.app/?embed=true"
                       data-target="demo-rag"
-                      data-title="RAG system live demo">Launch live demo</button>
+                      data-title="Privacy-first RAG live demo">Launch live demo</button>
             </div>
             <div class="demo-frame" id="demo-rag" hidden></div>
-            <p class="demo-note">First load can take up to 30 seconds while the app wakes up.</p>
+            <p class="demo-note">
+              First load can take up to 40 seconds while the app wakes up from sleep.
+            </p>
           </div>
-          -->
         </article>
 
-        <!-- ===== PROJECT 2: THESIS (con demo incrustada) ===== -->
+        <!-- ===== PROJECT 2: THESIS (DEMO PENDIENTE) ===== -->
         <article class="card">
           <div class="card-body">
             <h3>Intelligent Job Title Matching — MSc Thesis</h3>
@@ -388,32 +417,37 @@
               <li>Information Retrieval</li><li>Cross-Encoder</li>
             </ul>
             <div class="card-links">
+              <!-- Sustituye por la URL real del repositorio -->
               <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
 
+          <!--
+            DEMO PENDIENTE: cuando despliegues la app en Streamlit,
+            sustituye TU-APP por el subdominio real.
+            Ejemplo: https://jobtitle-match.streamlit.app/?embed=true
+            El mecanismo de carga automática ya está preparado:
+            en cuanto cambies la URL, la demo se incrustará sola.
+          -->
           <div class="demo">
             <div class="demo-head">
               <p>
-                Try it: type a job title, pick a target language, and get the five most
+                Type a job title, pick a target language, and get the five most
                 relevant matches back.
               </p>
-              <!--
-                PON AQUÍ LA URL DE TU APP DE STREAMLIT.
-                Debe terminar en ?embed=true para que se incruste sin menús.
-                Ejemplo: https://jobtitle-match.streamlit.app/?embed=true
-              -->
               <button class="btn" type="button"
                       data-demo="https://TU-APP.streamlit.app/?embed=true"
                       data-target="demo-thesis"
                       data-title="Job title matching live demo">Launch live demo</button>
             </div>
             <div class="demo-frame" id="demo-thesis" hidden></div>
-            <p class="demo-note">First load can take up to 30 seconds while the app wakes up.</p>
+            <p class="demo-note">
+              First load can take up to 40 seconds while the app wakes up from sleep.
+            </p>
           </div>
         </article>
 
-        <!-- ===== PROJECT 3: CLASSIFICATION API ===== -->
+        <!-- ===== PROJECT 3: CLASSIFICATION API (DEMO PENDIENTE) ===== -->
         <article class="card">
           <div class="card-body">
             <h3>Dockerised Document Classification API</h3>
@@ -437,8 +471,32 @@
               <li>FastAPI</li><li>RabbitMQ</li><li>Docker</li>
             </ul>
             <div class="card-links">
+              <!-- Sustituye por la URL real del repositorio -->
               <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
             </div>
+          </div>
+
+          <!--
+            DEMO PENDIENTE: mismo patrón. Cuando tengas la app desplegada,
+            sustituye TU-APP por el subdominio real.
+            Si este proyecto no se puede demuestrar interactivamente
+            (porque requiere OCR + cola), puedes dejar solo el enlace a Code
+            y eliminar el bloque <div class="demo">.
+          -->
+          <div class="demo">
+            <div class="demo-head">
+              <p>
+                Upload a sample PDF and see the predicted category and confidence.
+              </p>
+              <button class="btn" type="button"
+                      data-demo="https://TU-APP.streamlit.app/?embed=true"
+                      data-target="demo-classification"
+                      data-title="Document classification live demo">Launch live demo</button>
+            </div>
+            <div class="demo-frame" id="demo-classification" hidden></div>
+            <p class="demo-note">
+              First load can take up to 40 seconds while the app wakes up from sleep.
+            </p>
           </div>
         </article>
 
@@ -519,37 +577,57 @@
 </footer>
 
 <script>
-  // Año dinámico en el footer
-  document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Carga perezosa de demos: el iframe solo se crea al pulsar el botón.
-  // Evita que Streamlit/SnapDeploy se despierte en cada visita a la página.
+document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-demo]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var url = btn.getAttribute('data-demo');
-      var targetId = btn.getAttribute('data-target');
-      var title = btn.getAttribute('data-title') || 'Live demo';
-      var wrap = document.getElementById(targetId);
+    var url = btn.getAttribute('data-demo');
+    var targetId = btn.getAttribute('data-target');
+    var title = btn.getAttribute('data-title') || 'Live demo';
+    var wrap = document.getElementById(targetId);
 
-      if (!url || url.indexOf('TU-APP') !== -1) {
-        alert('Demo not published yet — check back soon.');
-        return;
-      }
-      if (!wrap) return;
+    if (!url || !wrap) return;
 
-      var iframe = document.createElement('iframe');
-      iframe.src = url;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.setAttribute('allow', 'clipboard-write');
+    // Si la URL sigue siendo el placeholder, dejamos el botón visible
+    // como fallback. Cuando sustituyas TU-APP por la URL real, este
+    // bloque pasará a cargar la demo automáticamente.
+    if (url.indexOf('TU-APP') !== -1) return;
 
-      wrap.innerHTML = '';
-      wrap.appendChild(iframe);
-      wrap.hidden = false;
-      btn.remove();
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Ocultamos el botón manual: la demo se carga sola
+    btn.style.display = 'none';
+
+    // 1. Spinner de carga
+    var loader = document.createElement('div');
+    loader.className = 'demo-loader';
+    loader.innerHTML = '<div class="spinner"></div><p>Waking up the demo… this can take up to 40 seconds on first load.</p>';
+    wrap.appendChild(loader);
+    wrap.hidden = false;
+
+    // 2. Iframe oculto hasta que cargue
+    var iframe = document.createElement('iframe');
+    iframe.src = url;
+    iframe.title = title;
+    iframe.loading = 'lazy';
+    iframe.style.display = 'none';
+    iframe.setAttribute('allow', 'clipboard-write');
+
+    // 3. Al cargar, sustituimos spinner por iframe
+    iframe.addEventListener('load', function () {
+      loader.remove();
+      iframe.style.display = 'block';
     });
+
+    // 4. Fallback: si load no dispara en 60 s, mostramos igualmente
+    setTimeout(function () {
+      if (loader.isConnected) {
+        loader.remove();
+        iframe.style.display = 'block';
+      }
+    }, 60000);
+
+    wrap.appendChild(iframe);
   });
+});
 </script>
 
 </body>
