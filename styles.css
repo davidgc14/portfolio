@@ -1,8 +1,8 @@
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #faf9f6;           /* fondo de página, blanco roto */
-  --bg-card: #ffffff;      /* tarjetas, blanco puro para contraste */
-  --bg-soft: #f2f1ec;      /* paneles suaves (demos, contact) */
+  --bg: #faf9f6;
+  --bg-card: #ffffff;
+  --bg-soft: #f2f1ec;
   --text: #1a1a1a;
   --text-muted: #5c5c5c;
   --border: #e5e3dd;
@@ -107,7 +107,8 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
   font-size: 0.95rem; font-weight: 600;
   border: 1px solid var(--border);
   color: var(--text); background: var(--bg-card);
-  transition: border-color .15s, background .15s, opacity .15s;
+  transition: border-color .15s, background .15s, color .15s, opacity .15s;
+  cursor: pointer;
 }
 .btn:hover { text-decoration: none; border-color: var(--text-muted); }
 .btn.primary {
@@ -117,6 +118,35 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
 .btn[hidden] { display: none; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .btn[disabled]:hover { border-color: var(--border); }
+
+/* Botón azul para "Open demo" */
+.btn-outline {
+  background: var(--bg-card);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+.btn-outline:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-outline:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Botón rojo para "Close demo" */
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
 
 /* ---------- About ---------- */
 .about-grid {
@@ -184,7 +214,8 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
 .demo-frame[hidden] { display: none; }
 .demo-frame iframe {
   width: 100%; height: min(78vh, 740px);
-  border: 1px solid var(--border); border-radius: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
   background: var(--bg-card); display: block;
 }
 .demo-note { font-size: 0.84rem; color: var(--text-muted); margin: 10px 0 0; }
