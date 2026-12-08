@@ -123,7 +123,6 @@
             </div>
           </div>
 
-          <!-- URL con embed_options para ocultar footer, toolbar y línea de color -->
           <div class="demo"
                data-demo-src="https://cpu-rag-system.streamlit.app/?embed=true&embed_options=show_footer=false&embed_options=show_toolbar=false&embed_options=show_colored_line=false"
                data-demo-target="demo-rag">
@@ -145,41 +144,43 @@
           </div>
         </article>
 
-        <!-- ===== PROJECT 2: THESIS ===== -->
+        <!-- ===== PROJECT 2: CASCADE RETRIEVAL ===== -->
         <article class="card">
           <div class="card-body">
-            <h3>Intelligent Job Title Matching — MSc Thesis</h3>
-            <p class="tagline">Semantic matching across languages, ranked the way a human would.</p>
+            <h3>Cascade Retrieval — Multilingual Job Title Search</h3>
+            <p class="tagline">A three-stage IR pipeline: candidate generation → score fusion → re-ranking.</p>
             <div class="blocks">
               <div class="block">
                 <h4>Problem</h4>
-                <p>Job titles are messy, inconsistent and multilingual. Keyword matching breaks the moment the wording changes.</p>
+                <p>Job titles are messy, multilingual and inconsistent across markets. Single-stage dense retrieval is fast but imprecise; cross-encoders are precise but too slow to run over a full corpus.</p>
               </div>
               <div class="block">
                 <h4>What I did</h4>
-                <p>A three-stage architecture — dense retrieval, ranking fusion and cross-encoder re-ranking — built on a fine-tuned ensemble of Spanish-optimised bi-encoders.</p>
+                <p>A three-stage cascade: bi-encoder candidate generation, weighted-sum fusion of two similarity signals, and prompt-based re-ranking of finalists. Validated on the TalentCLEF 2025 Task A benchmark.</p>
               </div>
               <div class="block">
                 <h4>Result</h4>
-                <p>3rd place globally in TalentCLEF 2025. Thesis graded 9.5/10.</p>
+                <p>3rd place globally per team in TalentCLEF 2025. MAP 0.551 (en), 0.497 (es), 0.508 (de). Thesis graded 9.5/10.</p>
               </div>
             </div>
             <ul class="stack">
               <li>Python</li><li>PyTorch</li><li>Sentence Transformers</li>
-              <li>Information Retrieval</li><li>Cross-Encoder</li>
+              <li>Information Retrieval</li><li>Cross-Encoder</li><li>Streamlit</li>
             </ul>
             <div class="card-links">
-              <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
+              <a href="https://github.com/davidgc14/cascade-retrieval" target="_blank" rel="noopener">Code</a>
+              <a href="https://github.com/davidgc14/TalentCLEF-TaskA" target="_blank" rel="noopener">Thesis</a>
             </div>
           </div>
 
+          <!-- Demo URL: cambia el subdominio si tu deploy tiene otro nombre -->
           <div class="demo"
-               data-demo-src="https://TU-APP.streamlit.app/?embed=true&embed_options=show_footer=false&embed_options=show_toolbar=false&embed_options=show_colored_line=false"
+               data-demo-src="https://cascade-retrieval.streamlit.app/?embed=true&embed_options=show_footer=false&embed_options=show_toolbar=false&embed_options=show_colored_line=false"
                data-demo-target="demo-thesis">
             <div class="demo-head">
               <p>
-                Type a job title, pick a target language, and get the five most
-                relevant matches back.
+                Type a job title in English, pick a target language, and see the top 5
+                retrieved titles with similarity scores.
               </p>
               <div class="demo-actions">
                 <button class="btn btn-outline" type="button" data-action="open">Open demo</button>
