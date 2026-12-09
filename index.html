@@ -303,6 +303,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 document.addEventListener('DOMContentLoaded', function () {
 
+  // ------------------------------------------------------------------
+  // Fire-and-forget warm-up pings.
+  // Si las apps ya están dormidas, esto no las despierta (Streamlit
+  // requiere un POST interno con token CSRF para eso). Si están
+  // despiertas, empezamos a cargar los recursos en segundo plano
+  // para que al pulsar "Open demo" aparezca más rápido.
+  // ------------------------------------------------------------------
+  [
+    'https://cpu-rag-system.streamlit.app/',
+    'https://cascade-retrieval.streamlit.app/'
+  ].forEach(function (url) {
+    // mode: 'no-cors' evita errores de CORS y basta para iniciar la petición
+    fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+  });
+
+  // ------------------------------------------------------------------
+  // Demo open/close toggle
+  // ------------------------------------------------------------------
   document.querySelectorAll('[data-demo-src]').forEach(function (demo) {
     var url = demo.getAttribute('data-demo-src');
     var targetId = demo.getAttribute('data-demo-target');
