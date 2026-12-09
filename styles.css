@@ -251,3 +251,26 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 /* Utilidades contextuales */
 .work-title { margin-bottom: 8px; }
 .work-lede { max-width: 62ch; margin-bottom: 40px; }
+
+/* ---------- Project visual (image, no demo) ---------- */
+figure.project-visual {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding: 24px 30px 26px;
+}
+@media (max-width: 600px) { figure.project-visual { padding: 20px; } }
+figure.project-visual img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: block;
+}
+figure.project-visual figcaption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  text-align: center;
+}
