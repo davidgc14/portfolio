@@ -144,7 +144,56 @@
           </div>
         </article>
 
-        <!-- ===== PROJECT 2: CASCADE RETRIEVAL ===== -->
+        <!-- ===== PROJECT 2: AI CLINIC MIGRATOR ===== -->
+        <article class="card">
+          <div class="card-body">
+            <h3>AI Clinic Migrator</h3>
+            <p class="tagline">Schema-driven ETL: from any clinic's CSV export to any API described by a JSON Schema.</p>
+            <div class="blocks">
+              <div class="block">
+                <h4>Problem</h4>
+                <p>Practitioners switching clinic software have years of work locked in their old system. Moving it by hand is slow, error-prone, and stressful.</p>
+              </div>
+              <div class="block">
+                <h4>What I did</h4>
+                <p>A five-stage pipeline: a local LLM classifies source tables, sentence embeddings map columns to canonical fields, a topological resolver orders entities, and each record is validated against the target's JSON Schema before being POSTed.</p>
+              </div>
+              <div class="block">
+                <h4>Result</h4>
+                <p>End-to-end migration with per-record failure isolation. An auditable ledger maps every source ID to its target ID; every rejection lands in an error report with its reason. The pipeline is vendor-agnostic — no code changes to onboard a new source.</p>
+              </div>
+            </div>
+            <ul class="stack">
+              <li>Python</li><li>FastAPI</li><li>Sentence Transformers</li>
+              <li>Ollama</li><li>JSON Schema</li><li>SQLite</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/davidgc14/AI-clinic-migrator" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+
+          <!--
+            La imagen se sirve desde raw.githubusercontent.com para que funcione
+            sin setup adicional. Para hacerlo auto-contenido (recomendado), ejecuta:
+
+              mkdir -p assets
+              curl -L https://raw.githubusercontent.com/davidgc14/AI-clinic-migrator/main/docs/workflow_schema.jpeg \
+                -o assets/workflow_schema.jpeg
+
+            y cambia el src de abajo a "assets/workflow_schema.jpeg".
+          -->
+          <figure class="project-visual">
+            <img src="https://raw.githubusercontent.com/davidgc14/AI-clinic-migrator/main/docs/workflow_schema.jpeg"
+                 alt="Five-stage migration pipeline: ingestion, LLM table classification, embedding-based column mapping, foreign-key resolution, schema validation and POST"
+                 loading="lazy">
+            <figcaption>
+              Five stages, each producing an artefact that makes the migration auditable:
+              the ID ledger, the table classification report, the per-record error report.
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- ===== PROJECT 3: CASCADE RETRIEVAL ===== -->
         <article class="card">
           <div class="card-body">
             <h3>Cascade Retrieval — Multilingual Job Title Search</h3>
@@ -173,7 +222,6 @@
             </div>
           </div>
 
-          <!-- Demo URL: cambia el subdominio si tu deploy tiene otro nombre -->
           <div class="demo"
                data-demo-src="https://cascade-retrieval.streamlit.app/?embed=true&embed_options=show_footer=false&embed_options=show_toolbar=false&embed_options=show_colored_line=false"
                data-demo-target="demo-thesis">
@@ -188,54 +236,6 @@
               </div>
             </div>
             <div class="demo-frame" id="demo-thesis" hidden></div>
-            <p class="demo-note">
-              The demo loads in the background. If the app has been idle, the first open
-              can take up to 40 seconds while it wakes up.
-            </p>
-          </div>
-        </article>
-
-        <!-- ===== PROJECT 3: CLASSIFICATION API ===== -->
-        <article class="card">
-          <div class="card-body">
-            <h3>Dockerised Document Classification API</h3>
-            <p class="tagline">From scanned PDF to structured category in about five seconds.</p>
-            <div class="blocks">
-              <div class="block">
-                <h4>Problem</h4>
-                <p>A hospital needed to route hundreds of document types automatically, including scanned paper.</p>
-              </div>
-              <div class="block">
-                <h4>What I did</h4>
-                <p>Hierarchical classification with optimised Random Forest models, an OCR and image-cleaning pipeline, a REST API with RabbitMQ queueing, and confidence-based routing suggestions.</p>
-              </div>
-              <div class="block">
-                <h4>Result</h4>
-                <p>87% overall accuracy and 98% at root level across 240 categories and 7 levels — 10% above baseline — at roughly 5 seconds per document, serving hundreds of users.</p>
-              </div>
-            </div>
-            <ul class="stack">
-              <li>Python</li><li>Scikit-learn</li><li>OCR</li>
-              <li>FastAPI</li><li>RabbitMQ</li><li>Docker</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://github.com/davidgc14" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-
-          <div class="demo"
-               data-demo-src="https://TU-APP.streamlit.app/?embed=true&embed_options=show_footer=false&embed_options=show_toolbar=false&embed_options=show_colored_line=false"
-               data-demo-target="demo-classification">
-            <div class="demo-head">
-              <p>
-                Upload a sample PDF and see the predicted category and confidence.
-              </p>
-              <div class="demo-actions">
-                <button class="btn btn-outline" type="button" data-action="open">Open demo</button>
-                <button class="btn btn-danger" type="button" data-action="close" hidden>Close demo</button>
-              </div>
-            </div>
-            <div class="demo-frame" id="demo-classification" hidden></div>
             <p class="demo-note">
               The demo loads in the background. If the app has been idle, the first open
               can take up to 40 seconds while it wakes up.
@@ -303,24 +303,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ------------------------------------------------------------------
-  // Fire-and-forget warm-up pings.
-  // Si las apps ya están dormidas, esto no las despierta (Streamlit
-  // requiere un POST interno con token CSRF para eso). Si están
-  // despiertas, empezamos a cargar los recursos en segundo plano
-  // para que al pulsar "Open demo" aparezca más rápido.
-  // ------------------------------------------------------------------
+  // Fire-and-forget warm-up pings for the two Streamlit demos
   [
     'https://cpu-rag-system.streamlit.app/',
     'https://cascade-retrieval.streamlit.app/'
   ].forEach(function (url) {
-    // mode: 'no-cors' evita errores de CORS y basta para iniciar la petición
     fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
   });
 
-  // ------------------------------------------------------------------
-  // Demo open/close toggle
-  // ------------------------------------------------------------------
   document.querySelectorAll('[data-demo-src]').forEach(function (demo) {
     var url = demo.getAttribute('data-demo-src');
     var targetId = demo.getAttribute('data-demo-target');
