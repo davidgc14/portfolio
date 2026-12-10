@@ -57,7 +57,7 @@
       <div class="about-grid">
         <div>
           <p>
-            I'm a mathematician who ended up building AI systems. My work sits between
+            I'm a mathematician by training and an AI engineer by practice. My work sits between
             research and engineering: I read the paper, implement the idea, measure whether
             it actually works, and ship it behind an API that someone can use.
           </p>
@@ -65,12 +65,11 @@
             I've been the sole technical person on a project serving hundreds of hospital
             users, researched deepfake detection inside an R&amp;D team at Telefónica, and
             built RAG pipelines that run entirely offline. My MSc thesis on cross-lingual
-            ranking placed 3rd globally in TalentCLEF 2025.
+            ranking placed 3rd in TalentCLEF 2025.
           </p>
           <p>
-            What I'm looking for is a team where I can put that training under pressure,
-            take ownership of real systems, and grow into leading a development team.
-            I'm more interested in AI that holds up in production than AI that demos well.
+            What I'm looking for is a team where I can take ownership of real systems, 
+            deepen my technical expertise, and help shape AI solutions that hold up in production.
           </p>
         </div>
         <ul class="facts">
@@ -99,7 +98,7 @@
         <article class="card">
           <div class="card-body">
             <h3>Privacy-First Retrieval-Augmented Generation</h3>
-            <p class="tagline">Document Q&amp;A that never leaves your machine.</p>
+            <p class="tagline">Private, self-hostable document Q&amp;A with local LLM inference.</p>
             <div class="blocks">
               <div class="block">
                 <h4>Problem</h4>
@@ -111,7 +110,7 @@
               </div>
               <div class="block">
                 <h4>Result</h4>
-                <p>A fully offline, reproducible stack with no external API dependency, persistent caching and environment-driven configuration.</p>
+                <p>A self-hostable, CPU-only RAG stack that runs within a 1 GB RAM budget, with no external API dependency, persistent model caching and environment-driven configuration.</p>
               </div>
             </div>
             <ul class="stack">
@@ -148,7 +147,7 @@
         <article class="card">
           <div class="card-body">
             <h3>AI Clinic Migrator</h3>
-            <p class="tagline">Schema-driven ETL: from any clinic's CSV export to any API described by a JSON Schema.</p>
+            <p class="tagline">Schema-driven ETL: from vendor-specific clinic CSV exports to target APIs conforming to a supplied JSON Schema.</p>
             <div class="blocks">
               <div class="block">
                 <h4>Problem</h4>
@@ -160,7 +159,7 @@
               </div>
               <div class="block">
                 <h4>Result</h4>
-                <p>End-to-end migration with per-record failure isolation. An auditable ledger maps every source ID to its target ID; every rejection lands in an error report with its reason. The pipeline is vendor-agnostic — no code changes to onboard a new source.</p>
+                <p>A test-backed, auditable migration pipeline with per-record failure isolation. An ID ledger tracks every source record to its target, while rejected records are logged with their failure reasons — enabling new vendor exports to be onboarded without hardcoded, source-specific mappings.</p>
               </div>
             </div>
             <ul class="stack">
@@ -205,7 +204,7 @@
               </div>
               <div class="block">
                 <h4>What I did</h4>
-                <p>A three-stage cascade: bi-encoder candidate generation, weighted-sum fusion of two similarity signals, and prompt-based re-ranking of finalists. Validated on the TalentCLEF 2025 Task A benchmark.</p>
+                <p>A three-stage cascade: bi-encoder candidate generation, weighted score fusion of two similarity signals, and Cross-Encoder re-ranking of shortlisted candidates. Evaluated on the TalentCLEF 2025 Task A benchmark.</p>
               </div>
               <div class="block">
                 <h4>Result</h4>
